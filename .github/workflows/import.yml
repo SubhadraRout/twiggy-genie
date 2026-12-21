@@ -1,0 +1,27 @@
+name: Import source archive
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and unpack source archive
+        run: |
+          curl -fsSL https://twiggy-genie-btdv41-preview.freebuff.site/source.tar.gz -o /tmp/source.tar.gz
+          mkdir -p /tmp/source
+          tar -xzf /tmp/source.tar.gz -C /tmp/source
+          cp -a /tmp/source/. .
+      - name: Commit and push imported files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "No changes"; else git commit -m "Import Twiggy Genie source"; fi
+          git push origin HEAD:main
