@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isAffirmative, isPureRejection, parseBudget, parseEta, parseQuantity, parseRequest, parseSpice } from '../src/worker/agent/parse';
+import { extractAllergens, isAffirmative, isPureRejection, parseBudget, parseEta, parseQuantity, parseRequest, parseSpice } from '../src/worker/agent/parse';
 
 describe('agent request parsing', () => {
   it('parses budget, ETA, spice and dish for a natural request', () => {
@@ -53,6 +53,51 @@ describe('agent request parsing', () => {
     expect(parseSpice('not too spicy')).toEqual({ min: null, max: 2 });
     expect(parseSpice('extra spicy')).toEqual({ min: 4, max: null });
     expect(parseQuantity('2 x paneer tikka').quantity).toBe(2);
+  });
+});
+
+describe('chat-only allergen restrictions', () => {
+  it('turns "no peanuts" into a peanut restriction and keeps the dish query clean', () => {
+    const text = 'order something spicy, no peanuts, under 300 that arrives in 30 minutes';
+    expect(extractAllergens(text)).toEqual(['peanut']);
+    const p = parseRequest(text, true);
+    expect(p.allergens).toEqual(['peanut']);
+    expect(p.budget).toBe(300);
+    expect(p.etaMinutes).toBe(30);
+    expect(p.spiceMin).toBe(3);
+    expect(p.dishTokens).toEqual([]);
+  });
+
+  it('handles Hinglish "peanut nahi" and still keeps paneer as the dish', () => {
+    const p = parseRequest('mujhe paneer chahiye, peanut nahi', true);
+    expect(p.allergens).toEqual(['peanut']);
+    expect(p.dishTokens).toEqual(['paneer']);
+    expect(p.hinglish).toBe(true);
+  });
+
+  it('detects a follow-up restriction like "actually no dairy"', () => {
+    expect(extractAllergens('order a dessert')).toEqual([]);
+    expect(extractAllergens('actually no dairy')).toEqual(['dairy']);
+    const p = parseRequest('actually no dairy', false);
+    expect(p.allergens).toEqual(['dairy']);
+    expect(p.dishTokens).toEqual([]);
+  });
+
+  it('supports other English and Hinglish phrasings and aliases', () => {
+    expect(extractAllergens('I am allergic to soy')).toEqual(['soy']);
+    expect(extractAllergens('gluten free please')).toEqual(['gluten']);
+    expect(extractAllergens('without dairy under 350')).toEqual(['dairy']);
+    expect(extractAllergens('dairy nahi chahiye')).toEqual(['dairy']);
+    expect(extractAllergens('mujhe peanut se allergy hai')).toEqual(['peanut']);
+    expect(extractAllergens('peanut ke bina')).toEqual(['peanut']);
+    expect(extractAllergens('bina dairy')).toEqual(['dairy']);
+    expect(extractAllergens('no tree nuts or shellfish')).toEqual(['shellfish', 'tree_nut']);
+  });
+
+  it('does not treat plain "no" or a negative allergy statement as a restriction', () => {
+    expect(extractAllergens('no, make it two instead')).toEqual([]);
+    expect(extractAllergens('I am not allergic to peanuts')).toEqual([]);
+    expect(extractAllergens('add paneer tikka please')).toEqual([]);
   });
 });
 

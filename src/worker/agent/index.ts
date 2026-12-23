@@ -1,10 +1,11 @@
 import type { D1Database, Env } from '../env';
-import { allRows, firstRow, nowMs, randomId, type User } from '../db';
-import { cartSummary } from '../commerce';
-import type { AgentContext, AgentEvent, ConversationState, ToolTrace } from './context';
+import { allRows, firstRow, nowMs, parseAllergens, randomId, type User } from '../db';
+import { cartSummary, invalidateConfirmationsForUser, removeUnsafeCartItems } from '../commerce';
+import type { Allergen, Diet } from '../../shared/core';
+import type { AgentContext, AgentEvent, ConversationState, RemovedUnsafeItem, ToolTrace } from './context';
 import { applyTraceToState, createAgentContext } from './context';
 import { runLocalPlanner } from './local';
-import { isAffirmative } from './parse';
+import { extractAllergens, isAffirmative, parseRequest } from './parse';
 import { LlmError, resolveLlmConfig, runLlmPlanner } from './llm';
 
 export class ChatError extends Error {
@@ -176,8 +177,60 @@ export async function runAgentTurn(params: {
     .run();
 
   const initialState = parseState(conversation.state_json);
+
+  // Allergies and diet rules the user states in chat stay in force for this whole
+  // conversation, even when the saved profile has no allergens. The effective user is
+  // passed to every tool, so add_to_cart, preview_order and place_order all enforce them.
+  const priorChatAllergens = parseAllergens(initialState.chat_allergens ?? []);
+  const turnAllergens = extractAllergens(userText);
+  const newAllergens = turnAllergens.filter(
+    (a) => !user.allergens.includes(a) && !priorChatAllergens.includes(a),
+  );
+  const chatAllergens = [...new Set<Allergen>([...priorChatAllergens, ...turnAllergens])].sort();
+  const allAllergens = [...new Set<Allergen>([...user.allergens, ...chatAllergens])].sort();
+
+  const dietRank: Record<Diet, number> = { nonveg: 0, egg: 1, veg: 2, jain: 3 };
+  const parsedTurn = parseRequest(userText, false);
+  const priorChatDiet = initialState.chat_diet ?? null;
+  const priorEffectiveDiet: Diet = priorChatDiet && dietRank[priorChatDiet] > dietRank[user.diet] ? priorChatDiet : user.diet;
+  let nextChatDiet: Diet | null = priorChatDiet;
+  if (parsedTurn.jainOverride) nextChatDiet = 'jain';
+  else if (parsedTurn.vegetarianOverride) {
+    nextChatDiet = priorChatDiet === 'jain' || user.diet === 'jain' ? 'jain' : 'veg';
+  }
+  const effectiveDiet: Diet = nextChatDiet && dietRank[nextChatDiet] > dietRank[user.diet] ? nextChatDiet : user.diet;
+  const newDietRestriction = dietRank[effectiveDiet] > dietRank[priorEffectiveDiet];
+
+  const effectiveUser: User = { ...user, allergens: allAllergens, diet: effectiveDiet };
+  const resolvedState: ConversationState = {
+    ...initialState,
+    chat_allergens: chatAllergens,
+    ...(nextChatDiet ? { chat_diet: nextChatDiet } : {}),
+  };
+  let removedUnsafeItems: RemovedUnsafeItem[] = [];
+  const hasNewRestriction = newAllergens.length > 0 || newDietRestriction;
+  if (hasNewRestriction) {
+    // A new restriction cancels any pending preview, then removes unsafe cart items.
+    resolvedState.pending_confirmation_id = null;
+    resolvedState.pending_total = null;
+    resolvedState.pending_requires_extra = false;
+    resolvedState.offered_usual = false;
+    await invalidateConfirmationsForUser(db, user.id);
+    const cleanup = await removeUnsafeCartItems(db, effectiveUser);
+    removedUnsafeItems = cleanup.removed;
+  }
+
   const ctx: AgentContext = createAgentContext({
-    db, env, user, conversationId: conversation.id, state: initialState, userText, emit,
+    db,
+    env,
+    user: effectiveUser,
+    conversationId: conversation.id,
+    state: resolvedState,
+    userText,
+    newAllergens,
+    newDietRestriction,
+    removedUnsafeItems,
+    emit,
   });
 
   const llmConfig = resolveLlmConfig(env);
@@ -200,8 +253,8 @@ export async function runAgentTurn(params: {
         // No tools ran in the failed LLM attempt; reset state and run the deterministic planner.
         ctx.trace = [];
         ctx.planner = 'local';
-        ctx.state = { ...initialState };
-        ctx.allowPlaceOrder = Boolean(initialState.pending_confirmation_id) && isAffirmative(userText);
+        ctx.state = { ...resolvedState };
+        ctx.allowPlaceOrder = Boolean(resolvedState.pending_confirmation_id) && isAffirmative(userText);
         finalText = await runLocalPlanner(ctx, userText);
         planner = 'local';
       }

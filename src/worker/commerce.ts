@@ -207,8 +207,44 @@ export async function computeCartHash(
   return sha256Hex(`v1|${restaurantId}|${parts}|${total}`);
 }
 
-async function invalidateConfirmations(db: D1Database, userId: string): Promise<void> {
+/** Remove every open preview confirmation for one user. Used by cart edits and by new chat restrictions. */
+export async function invalidateConfirmationsForUser(db: D1Database, userId: string): Promise<void> {
   await db.prepare(`DELETE FROM confirmations WHERE user_id = ? AND consumed_at IS NULL`).bind(userId).run();
+}
+
+/**
+ * Remove cart items that are no longer safe after a new chat restriction (allergy or narrower diet).
+ * Returns the removed items so the agent can tell the user exactly what changed.
+ */
+export async function removeUnsafeCartItems(
+  db: D1Database,
+  user: User,
+): Promise<{ removed: Array<{ dish_id: string; name: string; allergens: string[]; reasons: string[] }> }> {
+  const cart = await getCartRow(db, user.id);
+  if (!cart) return { removed: [] };
+  const catalog = await loadCatalog(db);
+  const rows = await getCartItemRows(db, cart.id);
+  const removed: Array<{ dish_id: string; name: string; allergens: string[]; reasons: string[] }> = [];
+  for (const row of rows) {
+    const dish = catalog.dishById.get(row.dish_id);
+    if (!dish) continue;
+    const safety = checkDishSafety(user, dish);
+    if (!safety.compatible) {
+      removed.push({ dish_id: dish.id, name: dish.name, allergens: dish.allergens, reasons: safety.reasons });
+    }
+  }
+  if (removed.length > 0) {
+    for (const item of removed) {
+      await db.prepare(`DELETE FROM cart_items WHERE cart_id = ? AND dish_id = ?`).bind(cart.id, item.dish_id).run();
+    }
+    const remaining = await getCartItemRows(db, cart.id);
+    if (remaining.length === 0) {
+      await db.prepare(`DELETE FROM carts WHERE id = ?`).bind(cart.id).run();
+    } else {
+      await db.prepare(`UPDATE carts SET updated_at = ? WHERE id = ?`).bind(nowMs(), cart.id).run();
+    }
+  }
+  return { removed };
 }
 
 function cartEnvelope(summary: Awaited<ReturnType<typeof cartSummary>>): Record<string, unknown> {
@@ -352,7 +388,7 @@ export async function clearCart(db: D1Database, user: User): Promise<ToolResult>
       db.prepare(`DELETE FROM carts WHERE id = ?`).bind(cart.id),
     ]);
   }
-  await invalidateConfirmations(db, user.id);
+  await invalidateConfirmationsForUser(db, user.id);
   const summary = await cartSummary(db, user);
   return { ok: true, cleared: true, ...cartEnvelope(summary) };
 }
@@ -383,7 +419,7 @@ export async function previewOrder(db: D1Database, user: User): Promise<ToolResu
   const now = nowMs();
   const expiresAt = now + CONFIRMATION_TTL_SECONDS * 1000;
   const confirmationId = randomId('cnf', 18);
-  await invalidateConfirmations(db, user.id);
+  await invalidateConfirmationsForUser(db, user.id);
   await db
     .prepare(
       `INSERT INTO confirmations (id, user_id, cart_hash, restaurant_id, subtotal, total, requires_extra_confirmation, expires_at, consumed_at, created_at)
@@ -555,7 +591,16 @@ export async function placeOrder(
 
   const cart = await getCartRow(db, user.id);
   const summary = await cartSummary(db, user);
-  if (!cart || summary.empty) return fail('CART_CHANGED', 'The cart is empty or changed since the preview. Call preview_order again.');
+  if (!cart || summary.empty) {
+    // A concurrent place_order may have just consumed this confirmation and deleted the cart.
+    const latest = await firstRow<{ consumed_at: number | null }>(
+      db, `SELECT consumed_at FROM confirmations WHERE id = ? AND user_id = ?`, confirmationId, user.id,
+    );
+    if (latest?.consumed_at != null) {
+      return fail('CONFIRMATION_USED', 'This confirmation id was already used. Create a new preview before placing another order.');
+    }
+    return fail('CART_CHANGED', 'The cart is empty or changed since the preview. Call preview_order again.');
+  }
 
   const previewRestaurant = summary.restaurant;
   if (!previewRestaurant) return fail('CART_CHANGED', 'The cart is empty or changed since the preview. Call preview_order again.');
@@ -590,6 +635,18 @@ export async function placeOrder(
   const restaurant = catalog.restaurantById.get(cart.restaurant_id) as Restaurant | undefined;
   if (!restaurant) return fail('RESTAURANT_NOT_FOUND', 'Restaurant not found.');
   const eta = Math.max(...priced.map((p) => p.eta_minutes));
+
+  // Atomically consume the confirmation before creating the order. Two concurrent
+  // place_order calls with the same id can both pass the read checks above, but only
+  // one UPDATE can change consumed_at from NULL. The UNIQUE index on orders.confirmation_id
+  // is a second guard against duplicate orders.
+  const claim = await db
+    .prepare(`UPDATE confirmations SET consumed_at = ? WHERE id = ? AND user_id = ? AND consumed_at IS NULL AND expires_at > ?`)
+    .bind(now, confirmationId, user.id, now)
+    .run();
+  if (Number(claim.meta?.changes ?? 0) !== 1) {
+    return fail('CONFIRMATION_USED', 'This confirmation id was already used or is no longer valid. Create a new preview before placing another order.');
+  }
   const orderId = `TW-${Date.now().toString(36).toUpperCase().slice(-5)}${randomId('', 2).replace('_', '').toUpperCase()}`
     .replace('TW-', 'TW-')
     .slice(0, 12);
@@ -613,11 +670,23 @@ export async function placeOrder(
     db.prepare(`INSERT INTO order_events (order_id, status, at, note) VALUES (?, 'PLACED', ?, ?)`).bind(
       orderId, now, 'Order placed. Waiting for the restaurant to accept.',
     ),
-    db.prepare(`UPDATE confirmations SET consumed_at = ? WHERE id = ? AND user_id = ? AND consumed_at IS NULL`).bind(now, confirmationId, user.id),
     db.prepare(`DELETE FROM cart_items WHERE cart_id = ?`).bind(cart.id),
     db.prepare(`DELETE FROM carts WHERE id = ?`).bind(cart.id),
   ];
-  await db.batch(statements);
+  try {
+    await db.batch(statements);
+  } catch (err) {
+    // If the order was not created, release the claim so the client can retry safely.
+    const existing = await firstRow<{ id: string }>(db, `SELECT id FROM orders WHERE confirmation_id = ?`, confirmationId);
+    if (!existing) {
+      await db
+        .prepare(`UPDATE confirmations SET consumed_at = NULL WHERE id = ? AND user_id = ? AND consumed_at = ?`)
+        .bind(confirmationId, user.id, now)
+        .run()
+        .catch(() => undefined);
+    }
+    throw err;
+  }
   const row = await getOrderRow(db, user.id, orderId);
   if (!row) return fail('ORDER_NOT_FOUND', 'Order could not be loaded after creation.');
   const order = await serializeOrder(db, env, row);

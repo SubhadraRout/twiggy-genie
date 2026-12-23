@@ -1,7 +1,9 @@
 import { keywordTokens, stemToken, tokenize } from '../catalog';
+import type { Allergen } from '../../shared/core';
 
 export interface ParsedOrderRequest {
   budget: number | null;
+  allergens: Allergen[];
   etaMinutes: number | null;
   spiceMin: number | null;
   spiceMax: number | null;
@@ -47,11 +49,83 @@ const EXTRA_STOP = new Set([
   'mujhe', 'muje', 'kuch', 'koi', 'bhi', 'chahiye', 'chahiye', 'chaiye', 'karo', 'kijiye', 'kijie', 'bhejo',
   'wala', 'wali', 'khana', 'khaana', 'acha', 'accha', 'jaldi', 'kar', 'de', 'do', 'dedo', 'yaar', 'bhai', 'ek',
   'zyada', 'bahut', 'thoda', 'paisa', 'kam', 'kuchh', 'ka', 'ki', 'ke', 'se', 'mein', 'me', 'par', 'ho', 'hai', 'hain',
+  'actually', 'wait', 'sorry', 'instead', 'forget', 'scratch', 'nevermind', 'never', 'mind', 'ok', 'okay', 'also', 'just', 'only', 'really',
+  'what', 'whats', 'how', 'why', 'who', 'when', 'where', 'like', 'weather', 'temperature', 'forecast', 'news', 'joke', 'song', 'movie', 'cricket', 'match',
 ]);
 
-const NEGATED_ALLERGEN_RE = /\b(?:no|without|free\s+of|free\s+from|allergic\s+to|allergy\s+to|avoid|don'?t\s+want|no\s+added)\s+(?:any\s+)?(?:peanuts?|dairy|milk|gluten|wheat|soya?|eggs?|tree\s*nuts?|nuts?|shellfish|prawns?|shrimp)\b/gi;
-const FREE_FROM_RE = /\b(?:peanut|dairy|gluten|soy|soya|egg|tree[\s-]*nut|nut|shellfish)[-\s]?free\b/gi;
+/** Ingredient and allergen words that should become restrictions when the user negates them. */
+const ALLERGEN_TERM_ENTRIES: Array<[string, Allergen]> = [
+  ['peanuts', 'peanut'], ['peanut', 'peanut'], ['groundnuts', 'peanut'], ['groundnut', 'peanut'], ['mungfali', 'peanut'],
+  ['tree nuts', 'tree_nut'], ['tree nut', 'tree_nut'], ['treenuts', 'tree_nut'], ['treenut', 'tree_nut'],
+  ['almonds', 'tree_nut'], ['almond', 'tree_nut'], ['cashews', 'tree_nut'], ['cashew', 'tree_nut'], ['pistachios', 'tree_nut'], ['pistachio', 'tree_nut'], ['walnuts', 'tree_nut'], ['walnut', 'tree_nut'], ['nuts', 'tree_nut'], ['nut', 'tree_nut'],
+  ['dairy', 'dairy'], ['milk', 'dairy'], ['paneer', 'dairy'], ['cheese', 'dairy'], ['butter', 'dairy'], ['cream', 'dairy'], ['curd', 'dairy'], ['yogurt', 'dairy'], ['yoghurt', 'dairy'], ['ghee', 'dairy'], ['malai', 'dairy'], ['rasmalai', 'dairy'], ['custard', 'dairy'], ['milkshake', 'dairy'],
+  ['gluten', 'gluten'], ['wheat', 'gluten'], ['maida', 'gluten'], ['bread', 'gluten'], ['naan', 'gluten'], ['roti', 'gluten'], ['paratha', 'gluten'], ['pasta', 'gluten'], ['noodles', 'gluten'], ['noodle', 'gluten'],
+  ['soy', 'soy'], ['soya', 'soy'], ['tofu', 'soy'],
+  ['eggs', 'egg'], ['egg', 'egg'], ['omelette', 'egg'], ['omelet', 'egg'], ['mayonnaise', 'egg'], ['mayo', 'egg'],
+  ['shellfish', 'shellfish'], ['prawns', 'shellfish'], ['prawn', 'shellfish'], ['shrimps', 'shellfish'], ['shrimp', 'shellfish'], ['crabs', 'shellfish'], ['crab', 'shellfish'], ['lobsters', 'shellfish'], ['lobster', 'shellfish'],
+];
+const ALLERGEN_TERM_LOOKUP: Record<string, Allergen> = Object.fromEntries(ALLERGEN_TERM_ENTRIES.map(([term, allergen]) => [term, allergen]));
+const ALLERGEN_TERMS_SRC = [...new Set(ALLERGEN_TERM_ENTRIES.map(([term]) => term))]
+  .sort((a, b) => b.length - a.length)
+  .map((term) => term.replace(/\s+/g, '\\s+'))
+  .join('|');
+const ALLERGEN_PREFIX_TRIGGER = /\b(?:no|without|avoid(?:ing)?|skip|exclude|free\s+(?:of|from)|don'?t\s+(?:want|eat|add|include|order|use)|do\s+not\s+(?:want|eat|add|include|order|use)|can'?t\s+(?:have|eat)|cannot\s+(?:have|eat)|allergic\s+to|allergy\s+to|intolerant\s+to|no\s+added|bina|binaa|bagair)\s+(?:any\s+|kuch\s+|koi\s+)?$/;
+const ALLERGEN_POST_TRIGGER = /^(?:\s*[- ]?\s*free\b|\s+allerg(?:y|ies|ic)\b|\s+intolerance\b|\s+se\s+(?:allergy|allergic|intolerance|problem|dikkat|pareshani)\b|\s+(?:ke\s+)?bina\b|\s+(?:nahi|nahin|nai|mat|band)\b|\s+allergy\s+hai\b)/;
+const NEGATED_ALLERGEN_RE = new RegExp(
+  `\\b(?:no|without|avoid(?:ing)?|skip|exclude|free\\s+(?:of|from)|don'?t\\s+(?:want|eat|add|include|order|use)|do\\s+not\\s+(?:want|eat|add|include|order|use)|can'?t\\s+(?:have|eat)|cannot\\s+(?:have|eat)|allergic\\s+to|allergy\\s+to|intolerant\\s+to|no\\s+added|bina|binaa|bagair)\\s+(?:any\\s+|kuch\\s+|koi\\s+)?(?:${ALLERGEN_TERMS_SRC})\\b`,
+  'gi',
+);
+const ALLERGEN_SUFFIX_RE = new RegExp(
+  `\\b(?:${ALLERGEN_TERMS_SRC})\\s*(?:[- ]?\\s*free\\b|allerg(?:y|ies|ic)\\b|intolerance\\b|se\\s+(?:allergy|allergic|intolerance|problem|dikkat|pareshani)\\b|(?:ke\\s+)?bina\\b|(?:nahi(?:n)?|nai|mat|band)\\b(?:\\s+(?:chahiye|chaiye|khana|khaana|lena))?|allergy\\s+hai\\b)`,
+  'gi',
+);
 const DIET_DECLARATION_RE = /\b(?:i\s+am|i'?m|hi\s+am|main|hum)\s+(?:a\s+)?(?:pure\s+)?(?:veg(?:etarian)?|jain|non[\s-]*veg(?:etarian)?|eggetarian)\b/gi;
+
+/**
+ * Find allergens the user restricts in this message, in English or Hinglish.
+ * Examples: "no peanuts", "peanut nahi", "actually no dairy", "mujhe peanut se allergy hai", "dairy-free".
+ * A restriction word alone ("no, make it two") does not match: the allergen term must be next to a trigger.
+ */
+export function extractAllergens(text: string): Allergen[] {
+  const lower = String(text ?? '').toLowerCase();
+  if (!lower) return [];
+  const found = new Set<Allergen>();
+  const termRe = new RegExp(`\\b(?:${ALLERGEN_TERMS_SRC})\\b`, 'gi');
+  let match: RegExpExecArray | null;
+  let listRestricted = false;
+  let lastEnd = -1;
+  while ((match = termRe.exec(lower)) !== null) {
+    const term = match[0].toLowerCase().replace(/\s+/g, ' ');
+    const allergen = ALLERGEN_TERM_LOOKUP[term];
+    if (!allergen) continue;
+    const idx = match.index;
+    const end = idx + match[0].length;
+    const before = lower.slice(Math.max(0, idx - 64), idx);
+    const after = lower.slice(end, end + 36);
+    let restricted = false;
+    const prefix = before.match(ALLERGEN_PREFIX_TRIGGER);
+    if (prefix) {
+      const beforeTrigger = before.slice(0, before.length - prefix[0].length);
+      // "I am not allergic to peanuts" is not a restriction.
+      if (!/(?:\bnot|\bnahi|\bna)\s*$/.test(beforeTrigger)) restricted = true;
+    }
+    if (!restricted && ALLERGEN_POST_TRIGGER.test(after)) restricted = true;
+    // Lists after a restriction: "no tree nuts or shellfish", "without dairy, soy and egg".
+    if (!restricted && listRestricted && lastEnd >= 0) {
+      const gap = lower.slice(lastEnd, idx);
+      if (/^\s*(?:(?:,|&|\/|\bor\b|\band\b|\bnor\b)\s*)+$/i.test(gap)) restricted = true;
+    }
+    if (restricted) {
+      found.add(allergen);
+      listRestricted = true;
+      lastEnd = end;
+    } else {
+      listRestricted = false;
+      lastEnd = -1;
+    }
+  }
+  return [...found].sort();
+}
 
 export function stripRestaurantClause(original: string): string {
   return original
@@ -191,6 +265,7 @@ export function detectCuisine(text: string): string | null {
 export function parseRequest(original: string, currentCartEmpty: boolean): ParsedOrderRequest {
   const text = original.trim();
   const lower = text.toLowerCase();
+  const allergens = extractAllergens(text);
   const restaurantName = extractRestaurantName(text);
   const budget = parseBudget(text);
   const etaMinutes = parseEta(text);
@@ -220,14 +295,14 @@ export function parseRequest(original: string, currentCartEmpty: boolean): Parse
   const cleaned = text
     .replace(DIET_DECLARATION_RE, ' ')
     .replace(NEGATED_ALLERGEN_RE, ' ')
-    .replace(FREE_FROM_RE, ' ');
+    .replace(ALLERGEN_SUFFIX_RE, ' ');
   const dishTokens = keywordTokens(stripRestaurantClause(cleaned)).filter((t) => !EXTRA_STOP.has(t));
 
   const hasFilter = Boolean(budget != null || etaMinutes != null || spice.min != null || spice.max != null || cuisine || dishTokens.length > 0 || restaurantName || light || quantity > 1 || recommends || wantsUsual || isSwap || isRemove || makeItTwo || jainOverride);
   const vague = !hasFilter && (/\b(?:something|anything|whatever|surprise|nice|good|food|meal|dinner|lunch|hungry)\b/i.test(lower) || lower.length < 25);
 
   return {
-    budget, etaMinutes, spiceMin: spice.min, spiceMax: spice.max, quantity, forTwo, cuisine, dishTokens,
+    budget, allergens, etaMinutes, spiceMin: spice.min, spiceMax: spice.max, quantity, forTwo, cuisine, dishTokens,
     restaurantName, light, vegetarianOverride, jainOverride, recommends, hinglish, wantsUsual, usualFrom,
     isSwap, swapOld, swapNew, isRemove, removeTarget, makeItTwo, vague, greeting,
   };

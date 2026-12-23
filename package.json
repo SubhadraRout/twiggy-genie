@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:mcp": "tsx scripts/mcp-smoke.ts",
+    "test:scenes": "tsx scripts/guardrail-scenes.ts",
     "eval": "tsx scripts/eval.ts",
     "deploy": "npm run build && wrangler deploy"
   },

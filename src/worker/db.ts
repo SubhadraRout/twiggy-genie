@@ -141,6 +141,7 @@ export const SCHEMA_STATEMENTS: string[] = [
     cancelled_at INTEGER
   )`,
   `CREATE INDEX IF NOT EXISTS idx_orders_user ON orders(user_id, placed_at)`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS idx_orders_confirmation ON orders(confirmation_id)`,
   `CREATE TABLE IF NOT EXISTS order_items (
     order_id TEXT NOT NULL,
     dish_id TEXT NOT NULL,

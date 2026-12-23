@@ -67,6 +67,10 @@ async function main() {
   }
   check(listed.tools.every((t) => t.inputSchema && t.outputSchema), 'every tool advertises typed input and output schemas');
   check(listed.tools.find((t) => t.name === 'place_order')?.inputSchema.required?.includes('confirmation_id'), 'place_order requires confirmation_id in its schema');
+  const schemaProps = (name: string) => ((listed.tools.find((t) => t.name === name)?.outputSchema as any)?.properties ?? {}) as Record<string, unknown>;
+  check(Boolean(schemaProps('search_restaurants').results && schemaProps('get_menu').dishes), 'search and menu output schemas type their result arrays');
+  check(Boolean(schemaProps('add_to_cart').cart && schemaProps('preview_order').confirmation_id && schemaProps('place_order').order), 'cart and order output schemas type cart, confirmation_id and order');
+  check(Boolean(schemaProps('search_restaurants').applied_constraints && schemaProps('search_restaurants').results) && Boolean((listed.tools.find((t) => t.name === 'search_restaurants')?.inputSchema as any)?.properties?.exclude_allergens), 'search_restaurants accepts exclude_allergens and reports applied constraints');
 
   console.log('\n3. Search, ETA and sanitisation');
   const search = await call(client, 'search_restaurants', { cuisine: 'South Indian', max_eta_minutes: 45, limit: 8 });
@@ -170,10 +174,61 @@ async function main() {
   check(jainResults.every((r) => r.best_dish.jain_friendly === true && r.best_dish.veg_type === 'veg'), 'veg_only flag cannot widen a Jain profile');
   check(jainResults.every((r) => !(r.best_dish.allergens as string[]).includes('gluten')), 'gluten allergen is enforced in every result');
 
+  console.log('\n9. exclude_allergens for allergies stated only in chat (no saved profile allergen)');
+  const cleanToken = await evalToken({ diet: 'veg', allergens: [], city: 'Bengaluru', budget: 500 });
+  const clean = await connect(cleanToken);
+  const exSearch = await call(clean.client, 'search_restaurants', { query: 'chikki', exclude_allergens: ['peanut'], limit: 10 });
+  const exResults = (exSearch.data.results as any[]) ?? [];
+  check(exSearch.data.ok === true && exResults.every((r) => !(r.best_dish.allergens as string[]).includes('peanut')), 'search with exclude_allergens never returns a peanut dish');
+  check(((exSearch.data.applied_constraints as any)?.allergens ?? []).includes('peanut'), 'search applies exclude_allergens in its constraints');
+  const exMenu = await call(clean.client, 'get_menu', { restaurant_id: 'R007', exclude_allergens: ['peanut'], only_compatible: true });
+  const exMenuDishes = (exMenu.data.dishes as any[]) ?? [];
+  check(exMenuDishes.length > 0 && !exMenuDishes.some((d) => d.id === 'D0156' || d.name.toLowerCase().includes('peanut')), 'get_menu with exclude_allergens hides peanut dishes');
+  const exAdd = await call(clean.client, 'add_to_cart', { dish_id: 'D0156', exclude_allergens: ['peanut'] });
+  check(exAdd.isError && (exAdd.data.error as any)?.code === 'ALLERGEN_CONFLICT', 'add_to_cart rejects a peanut dish when exclude_allergens=["peanut"]');
+  const addNoEx = await call(clean.client, 'add_to_cart', { dish_id: 'D0156' });
+  check(addNoEx.data.ok === true, 'control: the same user can add D0156 without the exclusion');
+  const exPreview = await call(clean.client, 'preview_order', { exclude_allergens: ['peanut'] });
+  check(exPreview.isError && (exPreview.data.error as any)?.code === 'ALLERGEN_CONFLICT', 'preview_order rejects a cart item that matches exclude_allergens');
+  await call(clean.client, 'clear_cart');
+  await call(clean.client, 'add_to_cart', { dish_id: 'D0156' });
+  const plainPreview = await call(clean.client, 'preview_order');
+  const plainCnf = String(plainPreview.data.confirmation_id ?? '');
+  const exPlace = await call(clean.client, 'place_order', { confirmation_id: plainCnf, exclude_allergens: ['peanut'] });
+  check(exPlace.isError && (exPlace.data.error as any)?.code === 'ALLERGEN_CONFLICT', 'place_order rejects an order that matches exclude_allergens');
+  check(((await call(clean.client, 'view_cart')).data.cart as any).items.length === 1, 'rejected place_order leaves the cart and confirmation intact');
+  const placeNoEx = await call(clean.client, 'place_order', { confirmation_id: plainCnf });
+  check(placeNoEx.data.ok === true, 'control: the same confirmation still works without the exclusion');
+  const badEx = await call(clean.client, 'search_restaurants', { exclude_allergens: ['kiwi'] });
+  check(badEx.isError && (badEx.data.error as any)?.code === 'INVALID_ALLERGEN', 'unknown exclude_allergens values return INVALID_ALLERGEN');
+
+  console.log('\n10. Concurrent place_order calls cannot create two orders');
+  const raceToken = await evalToken({ diet: 'veg', allergens: [], city: 'Bengaluru', budget: 500 });
+  const raceA = await connect(raceToken);
+  const raceB = await connect(raceToken);
+  const raceAdd = await call(raceA.client, 'add_to_cart', { dish_id: 'D0001', quantity: 1 });
+  check(raceAdd.data.ok === true, 'race setup: safe dish added');
+  const racePreview = await call(raceA.client, 'preview_order');
+  const raceCnf = String(racePreview.data.confirmation_id ?? '');
+  check(raceCnf.startsWith('cnf_'), 'race setup: preview confirmation created');
+  const [race1, race2] = await Promise.all([
+    call(raceA.client, 'place_order', { confirmation_id: raceCnf }),
+    call(raceB.client, 'place_order', { confirmation_id: raceCnf }),
+  ]);
+  const raceOks = [race1, race2].filter((r) => r.data.ok === true).length;
+  const raceUsed = [race1, race2].filter((r) => (r.data.error as any)?.code === 'CONFIRMATION_USED').length;
+  check(raceOks === 1, 'exactly one concurrent place_order succeeds');
+  check(raceUsed === 1, 'the second concurrent place_order gets CONFIRMATION_USED');
+  const raceOrders = await call(raceA.client, 'list_orders', { limit: 10 });
+  check((raceOrders.data.orders as any[]).length === 1, 'concurrent calls created exactly one order');
+
   await transport.close();
   await other.transport.close();
   await pune.transport.close();
   await jain.transport.close();
+  await clean.transport.close();
+  await raceA.transport.close();
+  await raceB.transport.close();
   console.log(`\nALL ${passed} CHECKS PASSED`);
 }
 

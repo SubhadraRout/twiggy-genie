@@ -1,5 +1,6 @@
 import type { D1Database, Env } from '../env';
 import type { User } from '../db';
+import type { Allergen, Diet } from '../../shared/core';
 import { executeTool } from '../tools';
 import { fail, type ToolResult } from '../commerce';
 import { isAffirmative } from './parse';
@@ -9,6 +10,17 @@ export interface ConversationState {
   pending_total?: number | null;
   pending_requires_extra?: boolean;
   offered_usual?: boolean;
+  /** Allergens the user stated in this chat. They stay in force for the whole conversation. */
+  chat_allergens?: Allergen[];
+  /** A narrower diet the user stated in this chat (never widens the profile diet). */
+  chat_diet?: Diet | null;
+}
+
+export interface RemovedUnsafeItem {
+  dish_id: string;
+  name: string;
+  allergens: string[];
+  reasons?: string[];
 }
 
 export interface ToolTrace {
@@ -37,6 +49,9 @@ export interface AgentContext {
   trace: ToolTrace[];
   usage: { input_tokens: number; output_tokens: number };
   allowPlaceOrder: boolean;
+  newAllergens: Allergen[];
+  newDietRestriction: boolean;
+  removedUnsafeItems: RemovedUnsafeItem[];
   planner: 'llm' | 'local';
   order: Record<string, unknown> | null;
   emit: (event: AgentEvent) => Promise<void> | void;
@@ -50,6 +65,9 @@ export function createAgentContext(params: {
   conversationId: string;
   state: ConversationState;
   userText: string;
+  newAllergens?: Allergen[];
+  newDietRestriction?: boolean;
+  removedUnsafeItems?: RemovedUnsafeItem[];
   emit: (event: AgentEvent) => Promise<void> | void;
 }): AgentContext {
   const { db, env, user, conversationId, state, userText, emit } = params;
@@ -62,6 +80,9 @@ export function createAgentContext(params: {
     trace: [],
     usage: { input_tokens: 0, output_tokens: 0 },
     allowPlaceOrder: Boolean(state.pending_confirmation_id) && isAffirmative(userText),
+    newAllergens: params.newAllergens ?? [],
+    newDietRestriction: Boolean(params.newDietRestriction),
+    removedUnsafeItems: params.removedUnsafeItems ?? [],
     planner: 'local',
     order: null,
     emit,

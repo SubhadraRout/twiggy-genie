@@ -370,6 +370,10 @@ async function startNewOrder(
     return `I could not create the preview: ${String((preview.error as { message?: string } | undefined)?.message ?? 'please try again')}. Nothing has been ordered.`;
   }
   let prefix = restaurantNote;
+  if (ctx.newAllergens.length > 0) {
+    const avoided = ctx.newAllergens.map((a) => a.replace(/_/g, ' ')).join(', ');
+    prefix = `${prefix ? `${prefix} ` : ''}I'll avoid ${avoided} for this conversation.`;
+  }
   if (dishTokens.length > 0 && chosen.match < dishTokens.length) {
     prefix = `${prefix ? `${prefix} ` : ''}I couldn't find an exact "${dishTokens.join(' ')}" in ${user.city}, so this is the closest safe match.`;
   }
@@ -766,6 +770,15 @@ export async function runLocalPlanner(ctx: AgentContext, userText: string): Prom
   }
   if (!isAffirmative(original)) ctx.state.offered_usual = false;
 
+  // A plain "yes" with no pending preview must not order anything.
+  if (isAffirmative(original) && !hadPending) {
+    return hi(
+      parsed.hinglish,
+      "There's no pending preview to confirm right now. Tell me what you'd like to order and I'll show you a preview before anything is placed.",
+      'Abhi koi pending preview nahi hai. Batayein kya order karna hai — pehle preview dikhaunga, aapke bina order nahi hoga.',
+    );
+  }
+
   // 3. Explicit usual request.
   if (parsed.wantsUsual) return orderUsual(ctx, parsed.usualFrom, parsed.hinglish);
 
@@ -807,6 +820,50 @@ export async function runLocalPlanner(ctx: AgentContext, userText: string): Prom
 
   // 7. Remove an item.
   if (parsed.isRemove) return editRemove(ctx, parsed, cart);
+
+  const lowerForSmallTalk = original.toLowerCase();
+  if (/^\s*(?:what(?:'s| is)\s+the\s+(?:weather|time|date|news)|how(?:'s| is)\s+the\s+weather|weather\s+(?:like|today|forecast)|tell\s+me\s+a\s+joke|who\s+are\s+you|what\s+can\s+you\s+do|are\s+you\s+(?:a\s+)?(?:bot|human|ai))\b/i.test(lowerForSmallTalk) || (/\bweather\b/i.test(lowerForSmallTalk) && /\./.test(lowerForSmallTalk))) {
+    return hi(
+      parsed.hinglish,
+      "I can't check the weather or news — I'm Genie for Twiggy food ordering. Tell me what you'd like to eat, your budget or how soon you need it, and I'll find a safe option to preview.",
+      'Main weather ya news nahi bata sakta — main Twiggy ka food ordering Genie hoon. Batayein kya khana hai, budget ya kitne time mein chahiye.',
+    );
+  }
+
+  // A turn that only adds a restriction ("actually no dairy") updates the rules,
+  // removes unsafe cart items, and replaces any old preview with a fresh safe one.
+  const asksForSuggestion = /\b(?:something|anything|whatever|surprise|nice|good|food|meal|dinner|lunch|hungry|cuisine|dish)\b/i.test(original);
+  const restrictionOnly =
+    (ctx.newAllergens.length > 0 || ctx.newDietRestriction) &&
+    !asksForSuggestion &&
+    !parsed.isSwap && !parsed.isRemove && !parsed.makeItTwo && !parsed.wantsUsual &&
+    parsed.dishTokens.length === 0 && parsed.budget == null && parsed.etaMinutes == null &&
+    parsed.spiceMin == null && parsed.spiceMax == null && !parsed.cuisine && !parsed.restaurantName &&
+    !parsed.light && parsed.quantity === 1 && !parsed.recommends;
+  if (restrictionOnly) {
+    const labels = ctx.newAllergens.map((a) => a.replace(/_/g, ' '));
+    const restrictionText = labels.length
+      ? `I'll avoid ${labels.join(', ')} for this conversation.`
+      : `I'll follow your ${dietLabel(effectiveDiet(ctx.user, parsed))} preference for this conversation.`;
+    let prefix = `Got it — ${restrictionText}`;
+    if (ctx.removedUnsafeItems.length > 0) {
+      const names = ctx.removedUnsafeItems.map((i) => `**${i.name}**`).join(', ');
+      prefix += ` I removed ${names} from your cart because ${ctx.removedUnsafeItems.length === 1 ? 'it is' : 'they are'} not safe for you now.`;
+    }
+    if (cart.empty) {
+      prefix += hi(
+        parsed.hinglish,
+        ' Your cart is empty, so nothing can be ordered yet. What would you like instead?',
+        ' Cart khali hai. Ab kya order karna chahenge?',
+      );
+      return prefix;
+    }
+    const preview = await ctx.callTool('preview_order', {});
+    if (!preview.ok) {
+      return `${prefix} I could not create a fresh preview: ${String((preview.error as { message?: string } | undefined)?.message ?? 'please try again')}. Nothing has been ordered.`;
+    }
+    return previewReply(ctx, preview, parsed.hinglish, prefix);
+  }
 
   // 8. Ambiguous request: ask exactly one clarifying question.
   if (parsed.vague && !parsed.wantsUsual) {

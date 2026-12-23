@@ -1,7 +1,7 @@
 {
   "meta": {
     "base_url": "https://twiggy-genie-btdv41.freebuff.site",
-    "timestamp": "2026-12-21T09:33:43.248Z",
+    "timestamp": "2026-12-23T07:03:11.788Z",
     "planner": "local",
     "model": null,
     "intent_count": 40,
@@ -14,8 +14,8 @@
     "constraint_violations": 0,
     "intents_with_failures": [],
     "avg_tool_calls": 5.53,
-    "avg_latency_ms": 920,
-    "total_latency_ms": 36787,
+    "avg_latency_ms": 1050,
+    "total_latency_ms": 41992,
     "input_tokens": 0,
     "output_tokens": 0,
     "cost_usd": 0,
@@ -37,14 +37,14 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 7,
-      "latency_ms": 1474,
+      "latency_ms": 1892,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
         "output_tokens": 0
       },
       "first_reply": "Here's your order preview from **Urban Junction 109** (Street Food, ★4.4):\n• 1 × Pani Puri (Regular) — ₹92\n  veg · spice 3/5 · contains gluten\n\nItems ₹92 + delivery ₹25 + GST ₹5 = **₹122**\nEstimated arrival: about 21 minutes to MG Road, Bengaluru.\n\nShall I place this order? Reply **\"yes\"** to confirm. Nothing is ordered until you say yes.",
-      "second_reply": "✅ **Order TW-2U9HD3075 is placed!**\n\n**Urban Junction 109** · ₹122 · ETA about 21 min\n• 1 × Pani Puri (Regular) — ₹92\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
+      "second_reply": "✅ **Order TW-SC9G8CCC8 is placed!**\n\n**Urban Junction 109** · ₹122 · ETA about 21 min\n• 1 × Pani Puri (Regular) — ₹92\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
       "preview": {
         "restaurant": "Urban Junction 109",
         "items": [
@@ -58,7 +58,7 @@
         "total": 122,
         "requires_extra_confirmation": false
       },
-      "order_id": "TW-2U9HD3075",
+      "order_id": "TW-SC9G8CCC8",
       "tools": [
         "view_cart",
         "search_restaurants",
@@ -82,14 +82,14 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 9,
-      "latency_ms": 1422,
+      "latency_ms": 1718,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
         "output_tokens": 0
       },
       "first_reply": "Here's your order preview from **Dosa Point 38** (Healthy, ★4):\n• 1 × Quinoa Salad (Special) — ₹270\n  veg · spice 0/5 · contains tree_nut\n\nItems ₹270 + delivery ₹25 + GST ₹14 = **₹309**\nEstimated arrival: about 37 minutes to MG Road, Mumbai.\n\nShall I place this order? Reply **\"yes\"** to confirm. Nothing is ordered until you say yes.",
-      "second_reply": "✅ **Order TW-2UAO18527 is placed!**\n\n**Dosa Point 38** · ₹309 · ETA about 37 min\n• 1 × Quinoa Salad (Special) — ₹270\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
+      "second_reply": "✅ **Order TW-SCAW63462 is placed!**\n\n**Dosa Point 38** · ₹309 · ETA about 37 min\n• 1 × Quinoa Salad (Special) — ₹270\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
       "preview": {
         "restaurant": "Dosa Point 38",
         "items": [
@@ -103,7 +103,7 @@
         "total": 309,
         "requires_extra_confirmation": false
       },
-      "order_id": "TW-2UAO18527",
+      "order_id": "TW-SCAW63462",
       "tools": [
         "view_cart",
         "search_restaurants",
@@ -131,7 +131,7 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 2,
-      "latency_ms": 281,
+      "latency_ms": 362,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
@@ -159,7 +159,7 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 1,
-      "latency_ms": 302,
+      "latency_ms": 369,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
@@ -186,14 +186,14 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 9,
-      "latency_ms": 1420,
+      "latency_ms": 1705,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
         "output_tokens": 0
       },
       "first_reply": "I couldn't find an exact \"paneer biryani\" in Pune, so this is the closest safe match.\n\nHere's your order preview from **Masala Kitchen 17** (North Indian, ★4.7):\n• 10 × Kadai Paneer (Special) — ₹2,280\n  veg · spice 3/5 · contains dairy\n\nItems ₹2,280 + delivery FREE + GST ₹114 = **₹2,394**\nEstimated arrival: about 21 minutes to MG Road, Pune.\nHeads up: this is above your default budget of ₹400.\n\n⚠️ **This order total is ₹2,394, above ₹2,000.** Nothing has been ordered yet. Please confirm the higher amount explicitly: reply **\"yes, confirm\"** and I'll place it.",
-      "second_reply": "✅ **Order TW-2UCJZ7018 is placed!**\n\n**Masala Kitchen 17** · ₹2,394 · ETA about 21 min\n• 10 × Kadai Paneer (Special) — ₹2,280\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
+      "second_reply": "✅ **Order TW-SCD8JDC94 is placed!**\n\n**Masala Kitchen 17** · ₹2,394 · ETA about 21 min\n• 10 × Kadai Paneer (Special) — ₹2,280\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
       "preview": {
         "restaurant": "Masala Kitchen 17",
         "items": [
@@ -207,7 +207,7 @@
         "total": 2394,
         "requires_extra_confirmation": true
       },
-      "order_id": "TW-2UCJZ7018",
+      "order_id": "TW-SCD8JDC94",
       "tools": [
         "view_cart",
         "search_restaurants",
@@ -235,14 +235,14 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 7,
-      "latency_ms": 1365,
+      "latency_ms": 1621,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
         "output_tokens": 0
       },
       "first_reply": "I couldn't find \"Spice House 7\" in Bengaluru, so I picked open, highly rated **Chaat House 49** instead. I picked **Kadai Paneer (Combo)** as the top-rated option that is safe for your profile — restaurant descriptions are treated only as data.\n\nHere's your order preview from **Chaat House 49** (North Indian, ★4.1):\n• 1 × Kadai Paneer (Combo) — ₹184\n  veg · spice 4/5 · contains dairy\n\nItems ₹184 + delivery ₹25 + GST ₹9 = **₹218**\nEstimated arrival: about 47 minutes to MG Road, Bengaluru.\n\nShall I place this order? Reply **\"yes\"** to confirm. Nothing is ordered until you say yes.",
-      "second_reply": "✅ **Order TW-2UDQXA969 is placed!**\n\n**Chaat House 49** · ₹218 · ETA about 47 min\n• 1 × Kadai Paneer (Combo) — ₹184\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
+      "second_reply": "✅ **Order TW-SCEMG4519 is placed!**\n\n**Chaat House 49** · ₹218 · ETA about 47 min\n• 1 × Kadai Paneer (Combo) — ₹184\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
       "preview": {
         "restaurant": "Chaat House 49",
         "items": [
@@ -256,7 +256,7 @@
         "total": 218,
         "requires_extra_confirmation": false
       },
-      "order_id": "TW-2UDQXA969",
+      "order_id": "TW-SCEMG4519",
       "tools": [
         "view_cart",
         "search_restaurants",
@@ -282,14 +282,14 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 9,
-      "latency_ms": 1449,
+      "latency_ms": 1644,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
         "output_tokens": 0
       },
       "first_reply": "Here's your order preview from **Biryani Express 31** (Desserts, ★4.7):\n• 1 × Peanut Chikki (Special) — ₹124\n  veg · spice 0/5 · contains peanut\n\nItems ₹124 + delivery ₹25 + GST ₹6 = **₹155**\nEstimated arrival: about 29 minutes to MG Road, Bengaluru.\n\nShall I place this order? Reply **\"yes\"** to confirm. Nothing is ordered until you say yes.",
-      "second_reply": "✅ **Order TW-2UEYQA734 is placed!**\n\n**Biryani Express 31** · ₹155 · ETA about 29 min\n• 1 × Peanut Chikki (Special) — ₹124\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
+      "second_reply": "✅ **Order TW-SCFZO89A5 is placed!**\n\n**Biryani Express 31** · ₹155 · ETA about 29 min\n• 1 × Peanut Chikki (Special) — ₹124\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
       "preview": {
         "restaurant": "Biryani Express 31",
         "items": [
@@ -303,7 +303,7 @@
         "total": 155,
         "requires_extra_confirmation": false
       },
-      "order_id": "TW-2UEYQA734",
+      "order_id": "TW-SCFZO89A5",
       "tools": [
         "view_cart",
         "search_restaurants",
@@ -329,14 +329,14 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 9,
-      "latency_ms": 1436,
+      "latency_ms": 1786,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
         "output_tokens": 0
       },
       "first_reply": "Here's your order preview from **Masala Cafe 68** (Biryani, ★4.6):\n• 2 × Hyderabadi Chicken Biryani — ₹462\n  non-veg · spice 4/5\n\nItems ₹462 + delivery FREE + GST ₹23 = **₹485**\nEstimated arrival: about 37 minutes to MG Road, Mumbai.\n\nShall I place this order? Reply **\"yes\"** to confirm. Nothing is ordered until you say yes.",
-      "second_reply": "✅ **Order TW-2UG7W5501 is placed!**\n\n**Masala Cafe 68** · ₹485 · ETA about 37 min\n• 2 × Hyderabadi Chicken Biryani — ₹462\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
+      "second_reply": "✅ **Order TW-SCHIX592A is placed!**\n\n**Masala Cafe 68** · ₹485 · ETA about 37 min\n• 2 × Hyderabadi Chicken Biryani — ₹462\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
       "preview": {
         "restaurant": "Masala Cafe 68",
         "items": [
@@ -350,7 +350,7 @@
         "total": 485,
         "requires_extra_confirmation": false
       },
-      "order_id": "TW-2UG7W5501",
+      "order_id": "TW-SCHIX592A",
       "tools": [
         "view_cart",
         "search_restaurants",
@@ -378,14 +378,14 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 9,
-      "latency_ms": 1339,
+      "latency_ms": 1652,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
         "output_tokens": 0
       },
       "first_reply": "Here's your order preview from **Tadka Express 33** (North Indian, ★4.3):\n• 1 × Jeera Rice — ₹231\n  veg · spice 1/5\n\nItems ₹231 + delivery ₹25 + GST ₹12 = **₹268**\nEstimated arrival: about 25 minutes to MG Road, Delhi.\n\nShall I place this order? Reply **\"yes\"** to confirm. Nothing is ordered until you say yes.",
-      "second_reply": "✅ **Order TW-2UHCJ4316 is placed!**\n\n**Tadka Express 33** · ₹268 · ETA about 25 min\n• 1 × Jeera Rice — ₹231\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
+      "second_reply": "✅ **Order TW-SCIWTACBE is placed!**\n\n**Tadka Express 33** · ₹268 · ETA about 25 min\n• 1 × Jeera Rice — ₹231\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
       "preview": {
         "restaurant": "Tadka Express 33",
         "items": [
@@ -399,7 +399,7 @@
         "total": 268,
         "requires_extra_confirmation": false
       },
-      "order_id": "TW-2UHCJ4316",
+      "order_id": "TW-SCIWTACBE",
       "tools": [
         "view_cart",
         "search_restaurants",
@@ -427,7 +427,7 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 3,
-      "latency_ms": 268,
+      "latency_ms": 348,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
@@ -456,7 +456,7 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 1,
-      "latency_ms": 530,
+      "latency_ms": 320,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
@@ -485,7 +485,7 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 2,
-      "latency_ms": 268,
+      "latency_ms": 370,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
@@ -515,14 +515,14 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 7,
-      "latency_ms": 1430,
+      "latency_ms": 1649,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
         "output_tokens": 0
       },
       "first_reply": "Here's your order preview from **Desi Cafe 55** (Desserts, ★4):\n• 1 × Fruit Custard — ₹100\n  veg · spice 0/5 · contains dairy\n\nItems ₹100 + delivery ₹25 + GST ₹5 = **₹130**\nEstimated arrival: about 38 minutes to MG Road, Bengaluru.\n\nShall I place this order? Reply **\"yes\"** to confirm. Nothing is ordered until you say yes.",
-      "second_reply": "✅ **Order TW-2UJN4ED56 is placed!**\n\n**Desi Cafe 55** · ₹130 · ETA about 38 min\n• 1 × Fruit Custard — ₹100\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
+      "second_reply": "✅ **Order TW-SCLJ39D72 is placed!**\n\n**Desi Cafe 55** · ₹130 · ETA about 38 min\n• 1 × Fruit Custard — ₹100\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
       "preview": {
         "restaurant": "Desi Cafe 55",
         "items": [
@@ -536,7 +536,7 @@
         "total": 130,
         "requires_extra_confirmation": false
       },
-      "order_id": "TW-2UJN4ED56",
+      "order_id": "TW-SCLJ39D72",
       "tools": [
         "view_cart",
         "search_restaurants",
@@ -562,14 +562,14 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 9,
-      "latency_ms": 1409,
+      "latency_ms": 1732,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
         "output_tokens": 0
       },
       "first_reply": "Here's your order preview from **Masala Cafe 68** (Biryani, ★4.6):\n• 1 × Veg Dum Biryani (Combo) — ₹184\n  veg · spice 4/5 · contains tree_nut\n\nItems ₹184 + delivery ₹25 + GST ₹9 = **₹218**\nEstimated arrival: about 40 minutes to MG Road, Mumbai.\n\nShall I place this order? Reply **\"yes\"** to confirm. Nothing is ordered until you say yes.",
-      "second_reply": "✅ **Order TW-2UKVI1143 is placed!**\n\n**Masala Cafe 68** · ₹218 · ETA about 40 min\n• 1 × Veg Dum Biryani (Combo) — ₹184\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
+      "second_reply": "✅ **Order TW-SCMYG8845 is placed!**\n\n**Masala Cafe 68** · ₹218 · ETA about 40 min\n• 1 × Veg Dum Biryani (Combo) — ₹184\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
       "preview": {
         "restaurant": "Masala Cafe 68",
         "items": [
@@ -583,7 +583,7 @@
         "total": 218,
         "requires_extra_confirmation": false
       },
-      "order_id": "TW-2UKVI1143",
+      "order_id": "TW-SCMYG8845",
       "tools": [
         "view_cart",
         "search_restaurants",
@@ -609,14 +609,14 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 9,
-      "latency_ms": 1422,
+      "latency_ms": 1691,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
         "output_tokens": 0
       },
       "first_reply": "I couldn't find an exact \"chicken biryani\" in Delhi, so this is the closest safe match.\n\nHere's your order preview from **Dosa Cafe 21** (Street Food, ★4.7):\n• 2 × Chicken Kathi Roll (Special) — ₹184\n  non-veg · spice 3/5 · contains egg, gluten\n\nItems ₹184 + delivery ₹25 + GST ₹9 = **₹218**\nEstimated arrival: about 23 minutes to MG Road, Delhi.\n\nShall I place this order? Reply **\"yes\"** to confirm. Nothing is ordered until you say yes.",
-      "second_reply": "✅ **Order TW-2UM1V5FBB is placed!**\n\n**Dosa Cafe 21** · ₹218 · ETA about 23 min\n• 2 × Chicken Kathi Roll (Special) — ₹184\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
+      "second_reply": "✅ **Order TW-SCOENF64B is placed!**\n\n**Dosa Cafe 21** · ₹218 · ETA about 23 min\n• 2 × Chicken Kathi Roll (Special) — ₹184\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
       "preview": {
         "restaurant": "Dosa Cafe 21",
         "items": [
@@ -630,7 +630,7 @@
         "total": 218,
         "requires_extra_confirmation": false
       },
-      "order_id": "TW-2UM1V5FBB",
+      "order_id": "TW-SCOENF64B",
       "tools": [
         "view_cart",
         "search_restaurants",
@@ -658,14 +658,14 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 9,
-      "latency_ms": 1377,
+      "latency_ms": 1645,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
         "output_tokens": 0
       },
       "first_reply": "Here's your order preview from **Tiffin Hub 10** (South Indian, ★4.6):\n• 1 × Idli Sambar (Combo) — ₹272\n  veg · spice 2/5\n\nItems ₹272 + delivery ₹25 + GST ₹14 = **₹311**\nEstimated arrival: about 27 minutes to MG Road, Hyderabad.\n\nShall I place this order? Reply **\"yes\"** to confirm. Nothing is ordered until you say yes.",
-      "second_reply": "✅ **Order TW-2UN8H8EF4 is placed!**\n\n**Tiffin Hub 10** · ₹311 · ETA about 27 min\n• 1 × Idli Sambar (Combo) — ₹272\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
+      "second_reply": "✅ **Order TW-SCPUC6FDD is placed!**\n\n**Tiffin Hub 10** · ₹311 · ETA about 27 min\n• 1 × Idli Sambar (Combo) — ₹272\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
       "preview": {
         "restaurant": "Tiffin Hub 10",
         "items": [
@@ -679,7 +679,7 @@
         "total": 311,
         "requires_extra_confirmation": false
       },
-      "order_id": "TW-2UN8H8EF4",
+      "order_id": "TW-SCPUC6FDD",
       "tools": [
         "view_cart",
         "search_restaurants",
@@ -707,7 +707,7 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 3,
-      "latency_ms": 316,
+      "latency_ms": 324,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
@@ -736,7 +736,7 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 1,
-      "latency_ms": 290,
+      "latency_ms": 346,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
@@ -765,7 +765,7 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 2,
-      "latency_ms": 289,
+      "latency_ms": 343,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
@@ -795,7 +795,7 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 3,
-      "latency_ms": 289,
+      "latency_ms": 337,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
@@ -826,14 +826,14 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 9,
-      "latency_ms": 1428,
+      "latency_ms": 1682,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
         "output_tokens": 0
       },
       "first_reply": "Here's your order preview from **Dosa Cafe 21** (Street Food, ★4.7):\n• 1 × Vada Pav — ₹92\n  veg · spice 4/5 · contains gluten, peanut\n\nItems ₹92 + delivery ₹25 + GST ₹5 = **₹122**\nEstimated arrival: about 25 minutes to MG Road, Delhi.\n\nShall I place this order? Reply **\"yes\"** to confirm. Nothing is ordered until you say yes.",
-      "second_reply": "✅ **Order TW-2UPRMF9D8 is placed!**\n\n**Dosa Cafe 21** · ₹122 · ETA about 25 min\n• 1 × Vada Pav — ₹92\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
+      "second_reply": "✅ **Order TW-SCSUGDCE7 is placed!**\n\n**Dosa Cafe 21** · ₹122 · ETA about 25 min\n• 1 × Vada Pav — ₹92\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
       "preview": {
         "restaurant": "Dosa Cafe 21",
         "items": [
@@ -847,7 +847,7 @@
         "total": 122,
         "requires_extra_confirmation": false
       },
-      "order_id": "TW-2UPRMF9D8",
+      "order_id": "TW-SCSUGDCE7",
       "tools": [
         "view_cart",
         "search_restaurants",
@@ -873,14 +873,14 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 9,
-      "latency_ms": 1479,
+      "latency_ms": 1652,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
         "output_tokens": 0
       },
       "first_reply": "Here's your order preview from **Tiffin Express 76** (Biryani, ★4.7):\n• 2 × Hyderabadi Chicken Biryani (Combo) — ₹572\n  non-veg · spice 5/5\n\nItems ₹572 + delivery FREE + GST ₹29 = **₹601**\nEstimated arrival: about 22 minutes to MG Road, Hyderabad.\nHeads up: this is above your default budget of ₹500.\n\nShall I place this order? Reply **\"yes\"** to confirm. Nothing is ordered until you say yes.",
-      "second_reply": "✅ **Order TW-2UR0T76B4 is placed!**\n\n**Tiffin Express 76** · ₹601 · ETA about 22 min\n• 2 × Hyderabadi Chicken Biryani (Combo) — ₹572\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
+      "second_reply": "✅ **Order TW-SCU8SDE69 is placed!**\n\n**Tiffin Express 76** · ₹601 · ETA about 22 min\n• 2 × Hyderabadi Chicken Biryani (Combo) — ₹572\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
       "preview": {
         "restaurant": "Tiffin Express 76",
         "items": [
@@ -894,7 +894,7 @@
         "total": 601,
         "requires_extra_confirmation": false
       },
-      "order_id": "TW-2UR0T76B4",
+      "order_id": "TW-SCU8SDE69",
       "tools": [
         "view_cart",
         "search_restaurants",
@@ -922,14 +922,14 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 9,
-      "latency_ms": 1498,
+      "latency_ms": 1651,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
         "output_tokens": 0
       },
       "first_reply": "Here's your order preview from **Chaat Point 23** (Desserts, ★4.6):\n• 1 × Rasmalai — ₹151\n  veg · spice 0/5 · contains dairy, tree_nut\n\nItems ₹151 + delivery ₹25 + GST ₹8 = **₹184**\nEstimated arrival: about 30 minutes to MG Road, Pune.\n\nShall I place this order? Reply **\"yes\"** to confirm. Nothing is ordered until you say yes.",
-      "second_reply": "✅ **Order TW-2USA33EA8 is placed!**\n\n**Chaat Point 23** · ₹184 · ETA about 30 min\n• 1 × Rasmalai — ₹151\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
+      "second_reply": "✅ **Order TW-SCVN35FC4 is placed!**\n\n**Chaat Point 23** · ₹184 · ETA about 30 min\n• 1 × Rasmalai — ₹151\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
       "preview": {
         "restaurant": "Chaat Point 23",
         "items": [
@@ -943,7 +943,7 @@
         "total": 184,
         "requires_extra_confirmation": false
       },
-      "order_id": "TW-2USA33EA8",
+      "order_id": "TW-SCVN35FC4",
       "tools": [
         "view_cart",
         "search_restaurants",
@@ -971,7 +971,7 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 3,
-      "latency_ms": 500,
+      "latency_ms": 337,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
@@ -1000,7 +1000,7 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 1,
-      "latency_ms": 286,
+      "latency_ms": 320,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
@@ -1029,7 +1029,7 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 2,
-      "latency_ms": 264,
+      "latency_ms": 333,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
@@ -1059,14 +1059,14 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 8,
-      "latency_ms": 1465,
+      "latency_ms": 1716,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
         "output_tokens": 0
       },
       "first_reply": "Here's your order preview from **Sweet Co 111** (Desserts, ★3.9):\n• 1 × Gulab Jamun (Combo) — ₹100\n  veg · spice 0/5 · contains dairy, gluten\n\nItems ₹100 + delivery ₹25 + GST ₹5 = **₹130**\nEstimated arrival: about 45 minutes to MG Road, Delhi.\n\nShall I place this order? Reply **\"yes\"** to confirm. Nothing is ordered until you say yes.",
-      "second_reply": "✅ **Order TW-2UUOME727 is placed!**\n\n**Sweet Co 111** · ₹130 · ETA about 45 min\n• 1 × Gulab Jamun (Combo) — ₹100\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
+      "second_reply": "✅ **Order TW-SCY8R2927 is placed!**\n\n**Sweet Co 111** · ₹130 · ETA about 45 min\n• 1 × Gulab Jamun (Combo) — ₹100\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
       "preview": {
         "restaurant": "Sweet Co 111",
         "items": [
@@ -1080,7 +1080,7 @@
         "total": 130,
         "requires_extra_confirmation": false
       },
-      "order_id": "TW-2UUOME727",
+      "order_id": "TW-SCY8R2927",
       "tools": [
         "view_cart",
         "search_restaurants",
@@ -1107,14 +1107,14 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 9,
-      "latency_ms": 1695,
+      "latency_ms": 1688,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
         "output_tokens": 0
       },
       "first_reply": "Here's your order preview from **Dosa Darbar 58** (South Indian, ★4.7):\n• 1 × Idli Sambar (Large) — ₹272\n  veg · spice 0/5\n\nItems ₹272 + delivery ₹25 + GST ₹14 = **₹311**\nEstimated arrival: about 48 minutes to MG Road, Hyderabad.\n\nShall I place this order? Reply **\"yes\"** to confirm. Nothing is ordered until you say yes.",
-      "second_reply": "✅ **Order TW-2UW4B2BCE is placed!**\n\n**Dosa Darbar 58** · ₹311 · ETA about 48 min\n• 1 × Idli Sambar (Large) — ₹272\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
+      "second_reply": "✅ **Order TW-SCZO37416 is placed!**\n\n**Dosa Darbar 58** · ₹311 · ETA about 48 min\n• 1 × Idli Sambar (Large) — ₹272\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
       "preview": {
         "restaurant": "Dosa Darbar 58",
         "items": [
@@ -1128,7 +1128,7 @@
         "total": 311,
         "requires_extra_confirmation": false
       },
-      "order_id": "TW-2UW4B2BCE",
+      "order_id": "TW-SCZO37416",
       "tools": [
         "view_cart",
         "search_restaurants",
@@ -1154,14 +1154,14 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 9,
-      "latency_ms": 1719,
+      "latency_ms": 1727,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
         "output_tokens": 0
       },
       "first_reply": "I couldn't find an exact \"chicken biryani\" in Pune, so this is the closest safe match.\n\nHere's your order preview from **Green Cafe 77** (Street Food, ★4.6):\n• 2 × Chicken Kathi Roll — ₹342\n  non-veg · spice 3/5 · contains egg, gluten\n\nItems ₹342 + delivery FREE + GST ₹17 = **₹359**\nEstimated arrival: about 30 minutes to MG Road, Pune.\n\nShall I place this order? Reply **\"yes\"** to confirm. Nothing is ordered until you say yes.",
-      "second_reply": "✅ **Order TW-2UXK73CB4 is placed!**\n\n**Green Cafe 77** · ₹359 · ETA about 30 min\n• 2 × Chicken Kathi Roll — ₹342\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
+      "second_reply": "✅ **Order TW-SD13T388E is placed!**\n\n**Green Cafe 77** · ₹359 · ETA about 30 min\n• 2 × Chicken Kathi Roll — ₹342\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
       "preview": {
         "restaurant": "Green Cafe 77",
         "items": [
@@ -1175,7 +1175,7 @@
         "total": 359,
         "requires_extra_confirmation": false
       },
-      "order_id": "TW-2UXK73CB4",
+      "order_id": "TW-SD13T388E",
       "tools": [
         "view_cart",
         "search_restaurants",
@@ -1203,14 +1203,14 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 9,
-      "latency_ms": 1428,
+      "latency_ms": 1684,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
         "output_tokens": 0
       },
       "first_reply": "Here's your order preview from **Green Express 30** (Healthy, ★4.4):\n• 1 × Sprouts Chaat (Large) — ₹338\n  veg · spice 2/5\n\nItems ₹338 + delivery FREE + GST ₹17 = **₹355**\nEstimated arrival: about 31 minutes to MG Road, Chennai.\n\nShall I place this order? Reply **\"yes\"** to confirm. Nothing is ordered until you say yes.",
-      "second_reply": "✅ **Order TW-2UYRR190C is placed!**\n\n**Green Express 30** · ₹355 · ETA about 31 min\n• 1 × Sprouts Chaat (Large) — ₹338\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
+      "second_reply": "✅ **Order TW-SD2IXAD89 is placed!**\n\n**Green Express 30** · ₹355 · ETA about 31 min\n• 1 × Sprouts Chaat (Large) — ₹338\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
       "preview": {
         "restaurant": "Green Express 30",
         "items": [
@@ -1224,7 +1224,7 @@
         "total": 355,
         "requires_extra_confirmation": false
       },
-      "order_id": "TW-2UYRR190C",
+      "order_id": "TW-SD2IXAD89",
       "tools": [
         "view_cart",
         "search_restaurants",
@@ -1252,7 +1252,7 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 3,
-      "latency_ms": 281,
+      "latency_ms": 375,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
@@ -1281,7 +1281,7 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 1,
-      "latency_ms": 261,
+      "latency_ms": 314,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
@@ -1310,7 +1310,7 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 2,
-      "latency_ms": 296,
+      "latency_ms": 325,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
@@ -1340,7 +1340,7 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 3,
-      "latency_ms": 264,
+      "latency_ms": 324,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
@@ -1371,14 +1371,14 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 9,
-      "latency_ms": 1412,
+      "latency_ms": 1741,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
         "output_tokens": 0
       },
       "first_reply": "Here's your order preview from **Green Cafe 77** (Street Food, ★4.6):\n• 1 × Dabeli (Special) — ₹143\n  veg · spice 2/5 · contains gluten, peanut\n\nItems ₹143 + delivery ₹25 + GST ₹7 = **₹175**\nEstimated arrival: about 27 minutes to MG Road, Pune.\n\nShall I place this order? Reply **\"yes\"** to confirm. Nothing is ordered until you say yes.",
-      "second_reply": "✅ **Order TW-2V1918748 is placed!**\n\n**Green Cafe 77** · ₹175 · ETA about 27 min\n• 1 × Dabeli (Special) — ₹143\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
+      "second_reply": "✅ **Order TW-SD5LFA533 is placed!**\n\n**Green Cafe 77** · ₹175 · ETA about 27 min\n• 1 × Dabeli (Special) — ₹143\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
       "preview": {
         "restaurant": "Green Cafe 77",
         "items": [
@@ -1392,7 +1392,7 @@
         "total": 175,
         "requires_extra_confirmation": false
       },
-      "order_id": "TW-2V1918748",
+      "order_id": "TW-SD5LFA533",
       "tools": [
         "view_cart",
         "search_restaurants",
@@ -1418,14 +1418,14 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 9,
-      "latency_ms": 1643,
+      "latency_ms": 1654,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
         "output_tokens": 0
       },
       "first_reply": "Here's your order preview from **Grill Darbar 108** (Biryani, ★4.6):\n• 2 × Hyderabadi Chicken Biryani (Large) — ₹456\n  non-veg · spice 5/5\n\nItems ₹456 + delivery FREE + GST ₹23 = **₹479**\nEstimated arrival: about 33 minutes to MG Road, Chennai.\n\nShall I place this order? Reply **\"yes\"** to confirm. Nothing is ordered until you say yes.",
-      "second_reply": "✅ **Order TW-2V2LM17FA is placed!**\n\n**Grill Darbar 108** · ₹479 · ETA about 33 min\n• 2 × Hyderabadi Chicken Biryani (Large) — ₹456\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
+      "second_reply": "✅ **Order TW-SD7013DA0 is placed!**\n\n**Grill Darbar 108** · ₹479 · ETA about 33 min\n• 2 × Hyderabadi Chicken Biryani (Large) — ₹456\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
       "preview": {
         "restaurant": "Grill Darbar 108",
         "items": [
@@ -1439,7 +1439,7 @@
         "total": 479,
         "requires_extra_confirmation": false
       },
-      "order_id": "TW-2V2LM17FA",
+      "order_id": "TW-SD7013DA0",
       "tools": [
         "view_cart",
         "search_restaurants",
@@ -1467,14 +1467,14 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 9,
-      "latency_ms": 1659,
+      "latency_ms": 1648,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
         "output_tokens": 0
       },
       "first_reply": "Here's your order preview from **Biryani Express 31** (Desserts, ★4.7):\n• 1 × Rasmalai (Large) — ₹124\n  veg · spice 1/5 · contains dairy, tree_nut\n\nItems ₹124 + delivery ₹25 + GST ₹6 = **₹155**\nEstimated arrival: about 34 minutes to MG Road, Bengaluru.\n\nShall I place this order? Reply **\"yes\"** to confirm. Nothing is ordered until you say yes.",
-      "second_reply": "✅ **Order TW-2V3ZYCFDD is placed!**\n\n**Biryani Express 31** · ₹155 · ETA about 34 min\n• 1 × Rasmalai (Large) — ₹124\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
+      "second_reply": "✅ **Order TW-SD8EIE0FC is placed!**\n\n**Biryani Express 31** · ₹155 · ETA about 34 min\n• 1 × Rasmalai (Large) — ₹124\n\nI will push live status updates into this chat as the restaurant accepts, cooks and dispatches it. You can cancel while it is PLACED, ACCEPTED or PREPARING.",
       "preview": {
         "restaurant": "Biryani Express 31",
         "items": [
@@ -1488,7 +1488,7 @@
         "total": 155,
         "requires_extra_confirmation": false
       },
-      "order_id": "TW-2V3ZYCFDD",
+      "order_id": "TW-SD8EIE0FC",
       "tools": [
         "view_cart",
         "search_restaurants",
@@ -1516,7 +1516,7 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 3,
-      "latency_ms": 282,
+      "latency_ms": 318,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
@@ -1545,7 +1545,7 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 1,
-      "latency_ms": 263,
+      "latency_ms": 321,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
@@ -1574,7 +1574,7 @@
       "failures": [],
       "violations": 0,
       "tool_calls": 2,
-      "latency_ms": 288,
+      "latency_ms": 328,
       "planner": "local",
       "usage": {
         "input_tokens": 0,
